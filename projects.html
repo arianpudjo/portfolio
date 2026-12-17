@@ -417,12 +417,11 @@
   const lightboxCaption = document.getElementById('lightbox-caption');
   const closeBtn = document.getElementById('lightbox-close');
 
-  document.querySelectorAll('figure button').forEach(btn => {
-    btn.style.cursor = 'zoom-in';
-    btn.addEventListener('click', () => {
-      const img = btn.querySelector('img');
-      const figcaption = btn.closest('figure').querySelector('figcaption');
-      if (!img) return;
+  document.querySelectorAll('main img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => {
+      const figure = img.closest('figure');
+      const figcaption = figure ? figure.querySelector('figcaption') : null;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
       lightboxCaption.textContent = figcaption ? figcaption.textContent : img.alt;
